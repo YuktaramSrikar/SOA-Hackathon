@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DineFlow — Smart Restaurant Management | BistroByte Hospitality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">D</span>DineFlow</a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Order</a>
+      <a href="track-order.html">Track Order</a>
+      <a href="index.html#offers">Offers</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search dishes...">
+      </div>
+      <button class="btn-icon" title="Favorites" onclick="window.location.href='menu.html'">♡</button>
+      <button class="btn-icon" title="Cart" style="position:relative;" onclick="toggleCartDrawer(true)">
+        🛒<span class="cart-badge" style="display:none;">0</span>
+      </button>
+      <div data-nav-auth>
+        <a href="login.html" class="btn btn-dark btn-sm">Login</a>
+      </div>
+      <button class="btn-icon hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div>
+      <div class="eyebrow">⚡ Built for BistroByte Hospitality</div>
+      <h1>Smart Restaurant<br>Management. <em>Seamless</em><br>Dining.</h1>
+      <p class="lead">Manage every order, every kitchen task and every customer interaction from one intelligent platform — across dine-in, takeaway and delivery.</p>
+      <div class="hero-actions">
+        <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+        <a href="track-order.html" class="btn btn-outline">Track Order</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>10K+</b><span>Customers</span></div>
+        <div class="hero-stat"><b>500+</b><span>Daily Orders</span></div>
+        <div class="hero-stat"><b>4.8★</b><span>Rating</span></div>
+        <div class="hero-stat"><b>25 min</b><span>Avg. Delivery</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80" alt="Chef plating a dish in a modern kitchen">
+      </div>
+      <div class="floating-card fc-1">
+        <div class="fc-icon">✓</div>
+        <div><b>Order #1045</b><span>Ready in 8 min</span></div>
+      </div>
+      <div class="floating-card fc-2">
+        <div class="fc-icon">📊</div>
+        <div><b>Live Kitchen Load</b><span>62% capacity</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FEATURE CARDS -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="grid-4">
+      <div class="feature-card">
+        <div class="fi">🍽️</div>
+        <h3>Multi-Channel Ordering</h3>
+        <p>Take orders for dine-in, takeaway and delivery from a single unified menu.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fi">👨‍🍳</div>
+        <h3>Real-Time Kitchen Management</h3>
+        <p>Every order flows straight to the kitchen queue, sorted and prioritized instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fi">📍</div>
+        <h3>Live Order Tracking</h3>
+        <p>Customers and staff both see the same order status, updated in real time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fi">🧾</div>
+        <h3>Smart Menu Management</h3>
+        <p>Sold-out items are hidden from ordering automatically — no more kitchen surprises.</p>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="s"><b>10,000+</b><span>Happy Customers</span></div>
+      <div class="s"><b>500+</b><span>Orders Served Daily</span></div>
+      <div class="s"><b>4.8 ★</b><span>Average Rating</span></div>
+      <div class="s"><b>25 min</b><span>Average Delivery Time</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DISHES -->
+<section class="section" style="background:var(--secondary);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Featured</div>
+      <h2>Today's Most-Loved Dishes</h2>
+      <p>A taste of what's cooking in the BistroByte kitchen right now.</p>
+    </div>
+    <div class="menu-grid" id="featuredGrid"></div>
+    <div class="text-center" style="margin-top:36px;">
+      <a href="menu.html" class="btn btn-dark">View Full Menu →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Categories</div>
+      <h2>Browse by Craving</h2>
+    </div>
+    <div class="grid-4" id="categoryCards"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--secondary);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From Craving to Table in 4 Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h4>Choose your meal</h4><p>Browse the live digital menu across every category.</p></div>
+      <div class="step"><div class="num">02</div><h4>Place your order</h4><p>Pick dine-in, takeaway or delivery and confirm in seconds.</p></div>
+      <div class="step"><div class="num">03</div><h4>Kitchen prepares it</h4><p>Your order lands instantly on the Kitchen Command Center.</p></div>
+      <div class="step"><div class="num">04</div><h4>Enjoy your food</h4><p>Track every stage live until it reaches your table or door.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KITCHEN EFFICIENCY -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head" style="margin:0 auto;">
+      <div class="eyebrow" style="background:#2B2A26;color:var(--primary);">Kitchen Efficiency</div>
+      <h2>From Order to Kitchen, Without the Chaos.</h2>
+      <p>Every order is routed automatically — no shouted tickets, no lost slips, no double-cooked mistakes.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-node"><b>Customer Order</b><span>Any channel</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>Order Service</b><span>Validated instantly</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>Kitchen Queue</b><span>Auto-prioritized</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>Chef Preparation</b><span>Live status</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>Ready</b><span>Notified instantly</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><b>Customer</b><span>Served or delivered</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TRACKING PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:56px;">
+      <div>
+        <div class="eyebrow">Live Tracking</div>
+        <h2>Know Exactly Where Your Order Is</h2>
+        <p>From "Order Placed" to "Served" — every stage updates in real time, so nobody has to ask the kitchen what's happening.</p>
+        <a href="track-order.html" class="btn btn-primary">Try Live Tracking</a>
+      </div>
+      <div class="card">
+        <div class="flex justify-between items-center" style="margin-bottom:6px;">
+          <b>ORD-2026-1045</b>
+          <span class="badge badge-preparing">Preparing</span>
+        </div>
+        <p style="font-size:.85rem;">Dine-In • Table 12</p>
+        <div class="timeline" style="margin:36px 0 10px;">
+          <div class="tl-progress" style="width:45%"></div>
+          <div class="tl-step done"><div class="tl-dot">✓</div><span>Placed</span></div>
+          <div class="tl-step done"><div class="tl-dot">✓</div><span>Confirmed</span></div>
+          <div class="tl-step current"><div class="tl-dot">●</div><span>Preparing</span></div>
+          <div class="tl-step"><div class="tl-dot">○</div><span>Ready</span></div>
+          <div class="tl-step"><div class="tl-dot">○</div><span>Completed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offers" class="section-tight">
+  <div class="container">
+    <div class="card" style="background:var(--primary);color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div class="pill-tag" style="background:rgba(255,255,255,.2);color:#fff;">Limited Time</div>
+        <h3 style="color:#fff;margin-top:10px;">Get ₹50 off on orders above ₹500</h3>
+        <p style="color:rgba(255,255,255,.85);margin:0;">Applied automatically at checkout — no code needed.</p>
+      </div>
+      <a href="menu.html" class="btn btn-dark">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--secondary);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Testimonials</div>
+      <h2>What Our Guests Say</h2>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Ordering for the whole table used to be chaos. Now everything just arrives on time, every time."</p>
+        <div class="who"><div class="avatar">A</div><div><b>Ananya Rao</b><br><span style="font-size:.78rem;color:var(--text-mute);">Regular Diner</span></div></div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"The live tracking is genuinely useful — I know exactly when to leave home to pick up my order."</p>
+        <div class="who"><div class="avatar">R</div><div><b>Rohit Verma</b><br><span style="font-size:.78rem;color:var(--text-mute);">Takeaway Regular</span></div></div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★☆</div>
+        <p>"Never once got a sold-out item after ordering. Small thing, but it makes a big difference."</p>
+        <div class="who"><div class="avatar">P</div><div><b>Priya Nair</b><br><span style="font-size:.78rem;color:var(--text-mute);">Delivery Customer</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:56px;">
+      <div>
+        <div class="eyebrow">About BistroByte</div>
+        <h2>Restaurant Technology, Built for the Real Rush Hour</h2>
+        <p>BistroByte Hospitality builds DineFlow to remove the operational chaos of running a modern multi-channel restaurant — from the first tap on a customer's phone to the last ticket cleared off the kitchen board.</p>
+        <p>Under the hood, DineFlow runs on an independent Menu Service and Order Service, routed through a central API Gateway and registered with Netflix Eureka — so the kitchen never slows down, even during peak hours.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" style="border-radius:var(--radius-lg);" alt="Restaurant interior">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" style="background:var(--secondary);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Contact</div>
+      <h2>Get in Touch</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card text-center"><h4>📍 Visit Us</h4><p>Road No. 2, Banjara Hills, Hyderabad</p></div>
+      <div class="card text-center"><h4>📞 Call Us</h4><p>+91 90000 12345</p></div>
+      <div class="card text-center"><h4>✉️ Email Us</h4><p>hello@bistrobyte.example</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="grid-4">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:14px;"><span class="brand-mark">D</span>DineFlow</div>
+        <p style="font-size:.87rem;">Multi-channel restaurant management & kitchen execution, by BistroByte Hospitality.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track Order</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="login.html">Staff Login</a>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <div class="social-row">
+          <a href="#">𝕏</a><a href="#">◎</a><a href="#">in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BistroByte Hospitality. All rights reserved.</span>
+      <span>PS002 — Multi-Channel Restaurant Management & Kitchen Execution System</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay"></div>
+<div class="cart-drawer">
+  <div class="drawer-head">
+    <h3 style="margin:0;">Your Cart</h3>
+    <button class="modal-close" onclick="toggleCartDrawer(false)">✕</button>
+  </div>
+  <div class="drawer-body" id="cartDrawerBody"></div>
+  <div class="drawer-foot">
+    <div id="cartDrawerTotal"></div>
+    <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top:14px;">Place Order</a>
+    <button class="btn btn-ghost btn-block" onclick="toggleCartDrawer(false)" style="margin-top:8px;">Continue Shopping</button>
+  </div>
+</div>
+
+<script src="data/menuData.js"></script>
+<script src="data/ordersData.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  const CATEGORY_META = {
+    Pizza: "🍕", Burgers: "🍔", Pasta: "🍝", Indian: "🍛", Desserts: "🍰", Drinks: "🥤"
+  };
+  async function renderHomeSections() {
+    const items = await API.getMenu();
+    document.querySelector("#featuredGrid").innerHTML = items
+      .filter(i => i.rating >= 4.7)
+      .slice(0, 4)
+      .map(item => `
+        <div class="food-card">
+          <div class="fc-media">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="veg-dot ${item.veg ? "" : "non-veg"}"></div>
+            ${!item.available ? `<div class="sold-out-badge">Sold Out</div>` : ""}
+          </div>
+          <div class="fc-body">
+            <div class="fc-top"><h4>${item.name}</h4><div class="fc-rating">★ ${item.rating}</div></div>
+            <p class="fc-desc">${item.description}</p>
+            <div class="fc-bottom">
+              <span class="fc-price">₹${item.price}</span>
+              <button class="add-cart-btn" ${!item.available ? "disabled" : ""} onclick='Cart.add(${JSON.stringify({id:item.id,name:item.name,price:item.price,image:item.image,veg:item.veg})})'>${item.available ? "+ Add" : "Sold Out"}</button>
+            </div>
+          </div>
+        </div>`).join("");
+
+    document.querySelector("#categoryCards").innerHTML = Object.entries(CATEGORY_META)
+      .map(([cat, icon]) => `
+        <a href="menu.html?category=${cat}" class="feature-card" style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:10px;">${icon}</div>
+          <h3 style="font-size:1rem;">${cat}</h3>
+        </a>`).join("");
+  }
+  renderHomeSections();
+</script>
+</body>
+</html>

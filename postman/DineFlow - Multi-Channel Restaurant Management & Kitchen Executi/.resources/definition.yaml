@@ -1,0 +1,12 @@
+$kind: collection
+name: DineFlow - Multi-Channel Restaurant Management & Kitchen Execution System
+description: Editable API requests for the DineFlow gateway and four Eureka microservices. Configure baseUrl and credentials in collection variables.
+variables:
+  baseUrl: http://localhost:8080/api
+  menuService: http://localhost:8082/api
+  staffService: http://localhost:8084/api
+  kitchenService: http://localhost:8085/api
+  adminService: http://localhost:8086/api
+  token: ""
+  menuId: "1"
+  orderNumber: REPLACE_WITH_ORDER_NUMBER

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — DineFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">D</span>DineFlow</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Order</a>
+      <a href="track-order.html">Track Order</a>
+    </div>
+    <div class="nav-actions">
+      <div data-nav-auth><a href="login.html" class="btn btn-dark btn-sm">Login</a></div>
+    </div>
+  </div>
+</nav>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head left">
+      <div class="eyebrow">Checkout</div>
+      <h2>Complete Your Order</h2>
+    </div>
+
+    <form id="checkoutForm" onsubmit="placeOrder(event)">
+      <div class="grid-2" style="grid-template-columns:1.5fr 1fr;align-items:start;">
+        <div>
+          <!-- Customer Details -->
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="margin-top:0;">Customer Details</h3>
+            <div class="field-row">
+              <div class="field"><label for="custName">Full Name</label><input type="text" id="custName" placeholder="Your name" required></div>
+              <div class="field"><label for="custPhone">Phone Number</label><input type="tel" id="custPhone" placeholder="+91 90000 00000" required></div>
+            </div>
+          </div>
+
+          <!-- Order Type -->
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="margin-top:0;">Order Type</h3>
+            <div class="order-type-grid">
+              <div class="ot-card active" data-type="Dine-In" onclick="selectOrderType('Dine-In')">
+                <div class="oi">🍽️</div><h5>Dine-In</h5><span>Eat at the restaurant</span>
+              </div>
+              <div class="ot-card" data-type="Takeaway" onclick="selectOrderType('Takeaway')">
+                <div class="oi">🥡</div><h5>Takeaway</h5><span>Pick up your order</span>
+              </div>
+              <div class="ot-card" data-type="Delivery" onclick="selectOrderType('Delivery')">
+                <div class="oi">🛵</div><h5>Delivery</h5><span>Delivered to your door</span>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;">
+              <div data-order-form="Dine-In" style="display:block;">
+                <div class="field"><label for="tableNumber">Table Number</label><input type="text" id="tableNumber" placeholder="e.g. 12"></div>
+              </div>
+              <div data-order-form="Takeaway" style="display:none;">
+                <div class="field"><label for="pickupTime">Pickup Time</label><input type="time" id="pickupTime"></div>
+              </div>
+              <div data-order-form="Delivery" style="display:none;">
+                <div class="field"><label for="deliveryAddress">Delivery Address</label><textarea id="deliveryAddress" rows="2" placeholder="Flat, street, area, city"></textarea></div>
+              </div>
+              <div class="field">
+                <label for="specialInstructions">Special Instructions (optional)</label>
+                <textarea id="specialInstructions" rows="2" placeholder="e.g. No onions, extra spicy..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="card">
+            <h3 style="margin-top:0;">Payment Method</h3>
+            <div class="pay-option active" data-pay="Cash" onclick="selectPayment('Cash')">
+              <input type="radio" name="pay" checked> <span>💵 Cash on Delivery / Counter</span>
+            </div>
+            <div class="pay-option" data-pay="Card" onclick="selectPayment('Card')">
+              <input type="radio" name="pay"> <span>💳 Credit / Debit Card</span>
+            </div>
+            <div class="pay-option" data-pay="UPI" onclick="selectPayment('UPI')">
+              <input type="radio" name="pay"> <span>📱 UPI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="card">
+          <h3 style="margin-top:0;">Order Summary</h3>
+          <div id="checkoutItems"></div>
+          <div id="checkoutTotals" style="margin-top:16px;"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn" style="margin-top:18px;">Place Order</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 BistroByte Hospitality. All rights reserved.</span>
+      <span>DineFlow — PS002</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/menuData.js"></script>
+<script src="data/ordersData.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

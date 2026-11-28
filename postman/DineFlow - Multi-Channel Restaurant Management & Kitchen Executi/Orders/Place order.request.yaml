@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/orders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "customerName": "Test Customer",
+      "phone": "9000000010",
+      "orderType": "Takeaway",
+      "paymentMethod": "Cash",
+      "items": [{"menuItemId": 1, "quantity": 1}]
+    }
+order: 2000

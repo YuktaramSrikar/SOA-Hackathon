@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — DineFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">D</span>DineFlow</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="cart.html">Order</a>
+      <a href="track-order.html">Track Order</a>
+      <a href="index.html#offers">Offers</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search"><span>🔍</span><input type="text" placeholder="Search dishes..." id="navSearch"></div>
+      <button class="btn-icon" title="Favorites">♡</button>
+      <button class="btn-icon" title="Cart" style="position:relative;" onclick="toggleCartDrawer(true)">🛒<span class="cart-badge" style="display:none;">0</span></button>
+      <div data-nav-auth><a href="login.html" class="btn btn-dark btn-sm">Login</a></div>
+      <button class="btn-icon hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head left">
+      <div class="eyebrow">Digital Menu</div>
+      <h2>What are you craving today?</h2>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search for pizza, pasta, burgers...">
+      </div>
+      <select class="select-field" id="sortSelect">
+        <option value="default">Sort: Recommended</option>
+        <option value="rating">Sort: Rating</option>
+        <option value="priceLow">Sort: Price (Low → High)</option>
+        <option value="priceHigh">Sort: Price (High → Low)</option>
+      </select>
+      <label class="flex items-center gap-8" style="font-size:.85rem;">
+        <input type="checkbox" id="vegOnlyToggle"> Veg only
+      </label>
+      <label class="flex items-center gap-8" style="font-size:.85rem;">
+        <input type="checkbox" id="nonVegOnlyToggle"> Non-Veg only
+      </label>
+      <label class="flex items-center gap-8" style="font-size:.85rem;">
+        <input type="checkbox" id="availableOnlyToggle"> Available only
+      </label>
+      <label class="flex items-center gap-8" style="font-size:.85rem;">
+        <span id="priceRangeLabel">Under ₹1000</span>
+        <input type="range" id="priceRange" min="50" max="1000" value="1000">
+      </label>
+    </div>
+
+    <div class="chip-row" id="categoryChips"></div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 BistroByte Hospitality. All rights reserved.</span>
+      <span>DineFlow — PS002</span>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-overlay"></div>
+<div class="cart-drawer">
+  <div class="drawer-head">
+    <h3 style="margin:0;">Your Cart</h3>
+    <button class="modal-close" onclick="toggleCartDrawer(false)">✕</button>
+  </div>
+  <div class="drawer-body" id="cartDrawerBody"></div>
+  <div class="drawer-foot">
+    <div id="cartDrawerTotal"></div>
+    <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top:14px;">Place Order</a>
+    <button class="btn btn-ghost btn-block" onclick="toggleCartDrawer(false)" style="margin-top:8px;">Continue Shopping</button>
+  </div>
+</div>
+
+<script src="data/menuData.js"></script>
+<script src="data/ordersData.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/menu.js"></script>
+<script>
+  document.querySelector("#navSearch").addEventListener("input", (e) => {
+    document.querySelector("#searchInput").value = e.target.value;
+    FILTERS.search = e.target.value;
+    renderMenu();
+  });
+</script>
+</body>
+</html>

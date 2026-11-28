@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/menu"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "Paneer Tikka",
+      "category": "Starters",
+      "description": "Grilled paneer with spices",
+      "price": 199,
+      "rating": 4.5,
+      "available": true,
+      "veg": true
+    }
+order: 3000

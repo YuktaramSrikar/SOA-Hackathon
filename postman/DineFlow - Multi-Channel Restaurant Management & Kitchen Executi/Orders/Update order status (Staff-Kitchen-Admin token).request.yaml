@@ -1,0 +1,14 @@
+$kind: http-request
+name: Update order status (Staff/Kitchen/Admin token)
+url: "{{baseUrl}}/orders/{{orderNumber}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "PREPARING"
+    }
+order: 4000

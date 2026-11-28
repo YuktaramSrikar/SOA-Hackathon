@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{adminService}}/health"
+method: GET
+order: 5000

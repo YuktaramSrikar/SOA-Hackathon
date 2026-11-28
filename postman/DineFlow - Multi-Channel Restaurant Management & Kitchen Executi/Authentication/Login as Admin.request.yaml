@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@dineflow.com",
+      "password": "Admin@123",
+      "role": "ADMIN"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        const data = pm.response.json();
+        if (data.token) pm.collectionVariables.set('token', data.token);
+      }
+    language: text/javascript
+order: 1000

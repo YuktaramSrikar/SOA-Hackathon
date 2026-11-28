@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — DineFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">D</span>DineFlow</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html" class="active">Order</a>
+      <a href="track-order.html">Track Order</a>
+      <a href="index.html#offers">Offers</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon" title="Cart" style="position:relative;">🛒<span class="cart-badge" style="display:none;">0</span></button>
+      <div data-nav-auth><a href="login.html" class="btn btn-dark btn-sm">Login</a></div>
+      <button class="btn-icon hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head left">
+      <div class="eyebrow">Your Order</div>
+      <h2>Review Your Cart</h2>
+    </div>
+
+    <div class="grid-2" style="grid-template-columns:1.6fr 1fr;align-items:start;">
+      <div class="card" id="cartPageItems"></div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">Order Summary</h3>
+        <div id="cartPageTotals"></div>
+        <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top:18px;" id="proceedBtn">Place Order</a>
+        <a href="menu.html" class="btn btn-outline btn-block" style="margin-top:10px;">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 BistroByte Hospitality. All rights reserved.</span>
+      <span>DineFlow — PS002</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/menuData.js"></script>
+<script src="data/ordersData.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  function renderCartPage() {
+    const cart = Cart.get();
+    const wrap = document.querySelector("#cartPageItems");
+    const proceedBtn = document.querySelector("#proceedBtn");
+
+    if (cart.length === 0) {
+      wrap.innerHTML = `
+        <div class="empty-state">
+          <div class="ei">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p>Looks like you haven't added anything yet.</p>
+          <a href="menu.html" class="btn btn-primary" style="margin-top:12px;">Browse Menu</a>
+        </div>`;
+      proceedBtn.classList.add("btn-outline");
+      proceedBtn.style.pointerEvents = "none";
+      proceedBtn.style.opacity = ".5";
+    } else {
+      wrap.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="ci-info">
+            <h5>${item.name}</h5>
+            <div>₹${item.price}</div>
+            <div class="qty-control">
+              <button onclick="Cart.updateQty(${item.id}, -1); renderCartPage();">−</button>
+              <span>${item.qty}</span>
+              <button onclick="Cart.updateQty(${item.id}, 1); renderCartPage();">+</button>
+            </div>
+            <button class="remove-item" onclick="Cart.remove(${item.id}); renderCartPage();">Remove</button>
+          </div>
+          <div style="font-weight:700;">₹${item.price * item.qty}</div>
+        </div>`).join("");
+    }
+
+    const t = Cart.totals();
+    document.querySelector("#cartPageTotals").innerHTML = `
+      <div class="summary-row"><span>Subtotal</span><span>₹${t.subtotal}</span></div>
+      <div class="summary-row"><span>Tax (5%)</span><span>₹${t.tax}</span></div>
+      <div class="summary-row"><span>Delivery</span><span>₹${t.delivery}</span></div>
+      ${t.discount ? `<div class="summary-row"><span>Discount</span><span>−₹${t.discount}</span></div>` : ""}
+      <div class="summary-row total"><span>Total</span><span>₹${t.total}</span></div>
+    `;
+  }
+  renderCartPage();
+</script>
+</body>
+</html>

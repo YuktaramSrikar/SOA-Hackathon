@@ -1,0 +1,26 @@
+{
+  "name": "dineflow-ps002-backend",
+  "version": "1.0.0",
+  "description": "DineFlow PS002 backend using Node.js, Express and MySQL",
+  "main": "src/gateway.js",
+  "scripts": {
+    "start": "node src/start-services.js",
+    "start:gateway": "node src/gateway.js",
+    "seed": "node src/seed.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

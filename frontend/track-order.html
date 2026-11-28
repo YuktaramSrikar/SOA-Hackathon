@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order — DineFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">D</span>DineFlow</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Order</a>
+      <a href="track-order.html" class="active">Track Order</a>
+    </div>
+    <div class="nav-actions">
+      <div data-nav-auth><a href="login.html" class="btn btn-dark btn-sm">Login</a></div>
+    </div>
+  </div>
+</nav>
+
+<section class="section-tight">
+  <div class="container" style="max-width:760px;">
+    <div class="section-head left">
+      <div class="eyebrow">Live Tracking</div>
+      <h2>Track Your Order</h2>
+    </div>
+
+    <div id="trackContent">
+      <div class="card">
+        <div class="flex justify-between items-center">
+          <div>
+            <b id="trackOrderId" style="font-size:1.2rem;">—</b>
+            <p style="margin:4px 0 0;font-size:.85rem;">Order Type: <span id="trackOrderType">—</span></p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:.78rem;color:var(--text-mute);">Estimated Time</div>
+            <b id="trackOrderEta">—</b>
+          </div>
+        </div>
+
+        <div class="timeline" id="trackTimeline"></div>
+
+        <div class="flex justify-between" style="margin-top:30px;border-top:1px solid var(--border);padding-top:18px;">
+          <span style="color:var(--text-mute);">Total Amount</span>
+          <b id="trackOrderAmount">₹0</b>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:.8rem;color:var(--text-mute);margin-top:16px;">
+        This preview simulates live updates in the browser. In production, this timeline updates via WebSocket events pushed from the Order Service.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 BistroByte Hospitality. All rights reserved.</span>
+      <span>DineFlow — PS002</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/menuData.js"></script>
+<script src="data/ordersData.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

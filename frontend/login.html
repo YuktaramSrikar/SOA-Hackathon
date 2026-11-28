@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — DineFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-visual">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80" alt="">
+    <div class="av-content">
+      <div class="brand" style="color:#fff;margin-bottom:24px;"><span class="brand-mark">D</span>DineFlow</div>
+      <h2>One platform. Every channel. Zero chaos.</h2>
+      <p style="color:rgba(255,255,255,.8);">Sign in to manage menus, track kitchen tickets, or place your next order.</p>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-box">
+      <a href="index.html" style="font-size:.85rem;color:var(--text-mute);">← Back to home</a>
+      <h2 style="margin-top:18px;">Welcome back</h2>
+      <p style="margin-bottom:24px;">Choose your role and sign in to continue.</p>
+
+      <div class="role-tabs" id="roleTabs">
+        <div class="role-tab active" data-role="CUSTOMER">Customer</div>
+        <div class="role-tab" data-role="STAFF">Staff</div>
+        <div class="role-tab" data-role="KITCHEN">Kitchen</div>
+        <div class="role-tab" data-role="ADMIN">Admin</div>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@bistrobyte.example" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
+      </form>
+      <p style="text-align:center;margin-top:18px;font-size:.85rem;">
+        New here? <a href="menu.html" style="color:var(--primary);font-weight:600;">Continue as guest</a>
+      </p>
+      <p id="demoCredentials" style="text-align:center;font-size:.75rem;color:var(--text-mute);" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script src="data/menuData.js"></script>
+<script src="data/ordersData.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>
+  let selectedRole = "CUSTOMER";
+  const demoCredentials = {
+    CUSTOMER: { email: "customer@dineflow.com", password: "Customer@123" },
+    STAFF: { email: "staff@dineflow.com", password: "Staff@123" },
+    KITCHEN: { email: "kitchen@dineflow.com", password: "Kitchen@123" },
+    ADMIN: { email: "admin@dineflow.com", password: "Admin@123" }
+  };
+  const credentialsHint = document.querySelector("#demoCredentials");
+
+  function showDemoCredentials(role) {
+    const credentials = demoCredentials[role];
+    credentialsHint.textContent = `Demo credentials — Email: ${credentials.email} · Password: ${credentials.password}`;
+  }
+
+  showDemoCredentials(selectedRole);
+  document.querySelectorAll(".role-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".role-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      selectedRole = tab.dataset.role;
+      showDemoCredentials(selectedRole);
+    });
+  });
+
+  document.querySelector("#loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.querySelector("#loginBtn");
+    btn.disabled = true;
+    btn.textContent = "Signing in...";
+    try {
+      const email = document.querySelector("#email").value;
+      const password = document.querySelector("#password").value;
+      const { token, user } = await API.login(email, password, selectedRole);
+      Auth.setSession(token, user);
+      showToast("Login successful", "success");
+      setTimeout(() => Auth.redirectByRole(user.role), 500);
+    } catch (err) {
+      showToast("Login failed. Check your credentials.", "error");
+      btn.disabled = false;
+      btn.textContent = "Sign In";
+    }
+  });
+</script>
+</body>
+</html>

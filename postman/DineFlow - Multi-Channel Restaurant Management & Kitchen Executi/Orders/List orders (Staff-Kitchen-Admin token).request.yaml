@@ -1,0 +1,7 @@
+$kind: http-request
+name: List orders (Staff/Kitchen/Admin token)
+url: "{{baseUrl}}/orders"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+order: 1000

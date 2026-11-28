@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/menu/{{menuId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "Paneer Tikka Special",
+      "category": "Starters",
+      "description": "Updated description",
+      "price": 219,
+      "rating": 4.6,
+      "available": true,
+      "veg": true
+    }
+order: 4000

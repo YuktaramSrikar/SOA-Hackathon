@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Staff Dashboard — DineFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container"><a class="brand" href="index.html"><span class="brand-mark">D</span>DineFlow</a>
+            <div class="nav-actions"><button class="btn btn-dark btn-sm" onclick="logout()">Logout</button></div>
+        </div>
+    </nav>
+    <main class="section-tight">
+        <div class="container">
+            <div class="section-head left">
+                <div class="eyebrow">Staff</div>
+                <h2>Order & Service Dashboard</h2>
+                <p>Welcome, <span id="userName">—</span></p>
+            </div>
+            <div class="grid-4">
+                <div class="card"><b>Total Orders</b>
+                    <div class="stat" id="stat-total">0</div>
+                </div>
+                <div class="card"><b>Placed</b>
+                    <div class="stat" id="stat-placed">0</div>
+                </div>
+                <div class="card"><b>Preparing</b>
+                    <div class="stat" id="stat-preparing">0</div>
+                </div>
+                <div class="card"><b>Ready</b>
+                    <div class="stat" id="stat-ready">0</div>
+                </div>
+            </div>
+            <div class="card" style="margin-top:22px">
+                <div class="dashboard-actions"><a class="btn btn-outline" href="menu.html">View Menu</a><a
+                        class="btn btn-outline" href="index.html">Home</a></div>
+                <div class="table-wrap" style="margin-top:18px">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Type</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderRows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>loadDashboard('STAFF')</script>
+</body>
+
+</html>
