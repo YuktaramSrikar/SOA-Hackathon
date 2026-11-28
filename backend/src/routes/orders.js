@@ -126,24 +126,79 @@ function createOrdersRouter() {
     }
   });
 
+  
   router.patch('/orders/:orderNumber/status',
     requireAuth, allowRoles('ADMIN', 'STAFF', 'KITCHEN'), async (req, res) => {
       try {
         const status = String(req.body.status || req.query.value || '').toUpperCase();
-        const allowed = ['PLACED', 'CONFIRMED', 'PREPARING', 'READY', 'COMPLETED', 'CANCELLED'];
-        if (!allowed.includes(status)) return res.status(400).json({ message: 'Invalid order status' });
-        const [result] = await db.query(
-          'UPDATE orders SET status=? WHERE order_number=?',
-          [status, req.params.orderNumber]
+
+        const allowed = [
+          'PLACED',
+          'CONFIRMED',
+          'PREPARING',
+          'READY',
+          'COMPLETED',
+          'CANCELLED'
+        ];
+
+        if (!allowed.includes(status)) {
+          return res.status(400).json({ message: 'Invalid order status' });
+        }
+
+        const role = req.user.role;
+
+        const [orders] = await db.query(
+          'SELECT status FROM orders WHERE order_number = ?',
+          [req.params.orderNumber]
         );
-        if (!result.affectedRows) return res.status(404).json({ message: 'Order not found' });
+
+        if (!orders.length) {
+          return res.status(404).json({ message: 'Order not found' });
+        }
+
+        const currentStatus = orders[0].status;
+
+        const transitions = {
+          STAFF: {
+            PLACED: 'CONFIRMED'
+          },
+          KITCHEN: {
+            CONFIRMED: 'PREPARING',
+            PREPARING: 'READY',
+            READY: 'COMPLETED'
+          }
+        };
+
+        const nextAllowedStatus = transitions[role]?.[currentStatus];
+
+        if (nextAllowedStatus !== status) {
+          return res.status(403).json({
+            message: `Your role cannot change ${currentStatus} to ${status}`
+          });
+        }
+
+        const [result] = await db.query(
+          'UPDATE orders SET status = ? WHERE order_number = ? AND status = ?',
+          [status, req.params.orderNumber, currentStatus]
+        );
+
+        if (!result.affectedRows) {
+          return res.status(409).json({
+            message: 'Order status changed. Please refresh and try again.'
+          });
+        }
+
         return res.json(await getOrder(req.params.orderNumber));
+
       } catch (error) {
         console.error('Could not update order status:', error);
-        return res.status(500).json({ message: 'Could not update order status' });
+        return res.status(500).json({
+          message: 'Could not update order status'
+        });
       }
     }
   );
+
 
   return router;
 }

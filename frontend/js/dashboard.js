@@ -1,6 +1,97 @@
-const ROLE_PAGE={ADMIN:'admin.html',STAFF:'staff.html',KITCHEN:'kitchen.html'};
-const nextStatus={PLACED:'CONFIRMED',CONFIRMED:'PREPARING',PREPARING:'READY',READY:'COMPLETED'};
-function requireRole(role){const u=Auth.getUser();if(!u||u.role!==role){window.location.href='login.html';return null}document.querySelector('#userName').textContent=u.name;return u}
-async function loadDashboard(role){if(!requireRole(role))return;try{const orders=await API.getOrders();const stats={total:orders.length,placed:orders.filter(x=>x.status==='PLACED').length,preparing:orders.filter(x=>x.status==='PREPARING').length,ready:orders.filter(x=>x.status==='READY').length};Object.entries(stats).forEach(([k,v])=>{const e=document.querySelector('#stat-'+k);if(e)e.textContent=v});const table=document.querySelector('#orderRows');if(table)table.innerHTML=orders.slice(0,30).map(o=>`<tr><td>${o.order_number}</td><td>${escapeHtml(o.customer_name)}</td><td>${o.order_type}</td><td>₹${Number(o.total_amount).toFixed(2)}</td><td><span class="status">${o.status}</span></td><td>${nextStatus[o.status]?`<button class="btn btn-sm btn-primary" onclick="advanceOrder('${o.order_number}','${nextStatus[o.status]}')">${nextStatus[o.status]}</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6">No orders yet.</td></tr>'}catch(e){showToast(e.message,'error')}}
-async function advanceOrder(orderNumber,status){try{await API.updateOrderStatus(orderNumber,status);showToast(`Order updated to ${status}`,'success');location.reload()}catch(e){showToast(e.message,'error')}}
-function logout(){Auth.logout()}
+
+const nextStatus = {
+  PLACED: 'CONFIRMED',
+  CONFIRMED: 'PREPARING',
+  PREPARING: 'READY',
+  READY: 'COMPLETED'
+};
+
+function requireRole(role) {
+  const user = Auth.getUser();
+
+  if (!user || user.role !== role) {
+    window.location.href = 'login.html';
+    return null;
+  }
+
+  document.querySelector('#userName').textContent = user.name;
+  return user;
+}
+
+function getRoleAction(role, status) {
+  const actions = {
+    STAFF: {
+      PLACED: 'CONFIRMED'
+    },
+    KITCHEN: {
+      CONFIRMED: 'PREPARING',
+      PREPARING: 'READY',
+      READY: 'COMPLETED'
+    },
+    ADMIN: {}
+  };
+
+  return actions[role]?.[status] || null;
+}
+
+async function loadDashboard(role) {
+  if (!requireRole(role)) return;
+
+  try {
+    const orders = await API.getOrders();
+
+    const stats = {
+      total: orders.length,
+      placed: orders.filter(o => o.status === 'PLACED').length,
+      preparing: orders.filter(o => o.status === 'PREPARING').length,
+      ready: orders.filter(o => o.status === 'READY').length
+    };
+
+    Object.entries(stats).forEach(([key, value]) => {
+      const element = document.querySelector(`#stat-${key}`);
+      if (element) element.textContent = value;
+    });
+
+    const table = document.querySelector('#orderRows');
+    if (!table) return;
+
+    table.innerHTML = orders.slice(0, 30).map(order => {
+      const action = getRoleAction(role, order.status);
+
+      return `
+        <tr>
+          <td>${order.order_number}</td>
+          <td>${escapeHtml(order.customer_name)}</td>
+          <td>${order.order_type}</td>
+          <td>₹${Number(order.total_amount).toFixed(2)}</td>
+          <td><span class="status">${order.status}</span></td>
+          <td>
+            ${action
+              ? `<button class="btn btn-sm btn-primary"
+                   onclick="advanceOrder('${order.order_number}', '${action}')">
+                   ${action}
+                 </button>`
+              : '—'}
+          </td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="6">No orders yet.</td></tr>';
+
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+}
+
+async function advanceOrder(orderNumber, status) {
+  try {
+    await API.updateOrderStatus(orderNumber, status);
+    showToast(`Order updated to ${status}`, 'success');
+    location.reload();
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+}
+
+function logout() {
+  Auth.logout();
+}
